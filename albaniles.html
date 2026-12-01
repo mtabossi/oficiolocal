@@ -130,7 +130,7 @@
   function cerrarLb(){ document.getElementById('lb').classList.remove('open'); }
   function iniciales(n){ return n.split(' ').slice(0,2).map(x=>x[0]).join('').toUpperCase(); }
   function ordenPlan(plan, fundador){ if(plan==='destacado') return 1; if(plan==='visible'&&!fundador) return 2; if(fundador) return 3; return 4; }
-  function trackWhatsapp(nombre){ gtag('event','click_whatsapp',{'Profesional':nombre}); }
+  function trackWhatsapp(nombre){ gtag('event','click_whatsapp',{'nombre':nombre}); }
   function cortarTexto(texto,limite){ if(!texto) return ''; if(texto.length<=limite) return texto; const c=texto.slice(0,limite); const u=c.lastIndexOf(' '); return (u>0?c.slice(0,u):c)+'...'; }
   function renderBadges(p){ let b=''; if(p.fundador) b+='<span class="badge-fundador">Fundador</span>'; if(p.plan==='destacado') b+='<span class="badge-destacado">Destacado</span>'; if(p.plan==='visible'&&!p.fundador) b+='<span class="badge-visible">Visible</span>'; if(p.plan==='presencia') b+='<span class="badge-presencia">Presencia</span>'; return b; }
   function renderDesc(p){ const d=p.descripcion||''; if(!d) return ''; if(p.plan==='destacado') return '<p class="card-desc">'+cortarTexto(d,700)+'</p>'; if(p.plan==='visible'||p.fundador) return '<p class="card-desc">'+cortarTexto(d,350)+'</p>'; return '<p class="card-desc">'+cortarTexto(d,120)+'</p>'; }
